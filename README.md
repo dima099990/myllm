@@ -8,44 +8,44 @@
 <h1 align="center">🚀 MyLLM</h1>
 
 <p align="center">
-  <b>Personal AI Coding Assistant</b><br>
-  Client/Server architecture - Run LLM on your PC, access from any device
+  <b>Персональный AI-ассистент для программирования</b><br>
+  Клиент-серверная архитектура — запускай LLM на своём ПК, работай с любого устройства
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#features">Features</a> •
-  <a href="#installation">Installation</a> •
-  <a href="#usage">Usage</a> •
+  <a href="#быстрый-старт">Быстрый старт</a> •
+  <a href="#возможности">Возможности</a> •
+  <a href="#установка">Установка</a> •
+  <a href="#использование">Использование</a> •
   <a href="#api">API</a> •
-  <a href="#architecture">Architecture</a>
+  <a href="#архитектура">Архитектура</a>
 </p>
 
 ---
 
-## ✨ Features
+## ✨ Возможности
 
-- 🧠 **Custom LLM** - Transformer-based model trained from scratch
-- 💻 **Client/Server** - Run on PC, access from laptop/phone/any device
-- 🔐 **API Keys** - Secure authentication
-- 📁 **File Operations** - Read, write, edit files remotely
-- 🔄 **Git Integration** - Status, diff, commit, push
-- 🖥️ **Shell Execution** - Run commands remotely
-- 💬 **Real-time Chat** - WebSocket streaming
-- 🧠 **Smart Memory** - Persists context between sessions
-- 🌐 **Remote Access** - Works over LAN or internet
+- 🧠 **Собственная LLM** — Transformer модель, обученная с нуля
+- 💻 **Клиент-сервер** — запускай на ПК, работай с ноутбука/телефона/любого устройства
+- 🔐 **API ключи** — безопасная аутентификация
+- 📁 **Работа с файлами** — чтение, запись, редактирование удалённо
+- 🔄 **Интеграция с Git** — статус, дифф, коммит, пуш
+- 🖥️ **Выполнение команд** — запускай команды удалённо
+- 💬 **Чат в реальном времени** — WebSocket с streaming
+- 🧠 **Умная память** — сохраняет контекст между сессиями
+- 🌐 **Удалённый доступ** — работает по локальной сети и через интернет
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Быстрый старт
 
-### One-line Install
+### Установка одной строкой
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dima099990/myllm/main/install.sh | bash
 ```
 
-### Manual Install
+### Ручная установка
 
 ```bash
 git clone https://github.com/dima099990/myllm.git
@@ -55,53 +55,53 @@ pip install -r requirements.txt
 
 ---
 
-## 📦 Installation
+## 📦 Установка
 
-### Prerequisites
+### Требования
 
 - Python 3.9+
 - Git
 - pip
 
-### Install
+### Установка
 
 ```bash
-# Clone the repo
+# Клонируем репозиторий
 git clone https://github.com/dima099990/myllm.git
 cd myllm
 
-# Install dependencies
+# Устанавливаем зависимости
 pip install -r requirements.txt
 
-# Or use the installer script
+# Или используем скрипт установки
 chmod +x install.sh
 ./install.sh
 ```
 
-### Setup Commands (Optional)
+### Настройка команд (опционально)
 
 ```bash
-# Add to PATH for global access
+# Добавляем в PATH для глобального доступа
 export PATH="$HOME/.local/bin:$PATH"
 
-# Or install globally
+# Или устанавливаем глобально
 pip install -e .
 ```
 
 ---
 
-## 💡 Usage
+## 💡 Использование
 
-### Server (on your PC)
+### Сервер (на твоём ПК)
 
 ```bash
-# Start the server
+# Запускаем сервер
 python3 server/app.py
 
-# Or if installed globally
+# Или если установлено глобально
 myllm-server
 
-# Output:
+# Вывод:
 # ╔══════════════════════════════════════════════╗
 # ║  MyLLM Server запущен                       ║
 # ║  URL: http://0.0.0.0:8000                   ║
@@ -109,71 +109,71 @@ myllm-server
 # ╚══════════════════════════════════════════════╝
 ```
 
-### Client (on your laptop)
+### Клиент (на ноутбуке)
 
 ```bash
-# Connect to server
-python3 cli/main.py connect http://<SERVER_IP>:8000
-# Enter the API key shown on server
+# Подключаемся к серверу
+python3 cli/main.py connect http://<IP_ПК>:8000
+# Вводим API ключ
 
-# Or if installed globally
-myllm connect http://<SERVER_IP>:8000
+# Или если установлено глобально
+myllm connect http://<IP_ПК>:8000
 ```
 
-### Start Chatting
+### Работаем!
 
 ```bash
-# Interactive chat
+# Интерактивный чат
 myllm chat
 
-# Single message
-myllm chat "Create a Python function to sort a list"
+# Одно сообщение
+myllm chat "Создай Python функцию для сортировки списка"
 
-# Read a file
+# Чтение файла
 myllm read main.py
 
-# Edit a file
-myllm edit main.py "old_code" "new_code"
+# Редактирование файла
+myllm edit main.py "старый_код" "новый_код"
 
-# Browse files
+# Просмотр файлов
 myllm files
 
-# Git operations
+# Git операции
 myllm git status
-myllm git commit "fix: resolve bug"
+myllm git commit "fix: исправил баг"
 
-# Execute commands
+# Выполнение команд
 myllm run "pytest"
 myllm run "ls -la"
 ```
 
 ---
 
-## 🌐 Remote Access
+## 🌐 Удалённый доступ
 
-### Local Network (LAN)
+### Локальная сеть (LAN)
 
 ```bash
-# Find your PC's IP
+# Узнаём IP ПК
 ip addr show | grep "inet " | grep -v 127.0.0.1
 
-# Connect from laptop
+# Подключаемся с ноутбука
 myllm connect http://192.168.1.100:8000
 ```
 
-### Over Internet (DDNS)
+### Через интернет (DDNS)
 
-1. **Setup DDNS** (No-IP, DuckDNS, etc.)
-2. **Forward port 8000** on your router
-3. **Connect**:
+1. **Настраиваем DDNS** (No-IP, DuckDNS и т.д.)
+2. **Пробрасываем порт 8000** на роутере
+3. **Подключаемся**:
    ```bash
-   myllm connect https://your-pc.ddns.net:8000
+   myllm connect https://твой-пк.ddns.net:8000
    ```
 
-### Via VPN (Tailscale)
+### Через VPN (Tailscale)
 
-1. Install Tailscale on both devices
-2. Connect using Tailscale IP:
+1. Устанавливаем Tailscale на оба устройства
+2. Подключаемся по Tailscale IP:
    ```bash
    myllm connect http://100.x.x.x:8000
    ```
@@ -182,97 +182,97 @@ myllm connect http://192.168.1.100:8000
 
 ## 📡 API Reference
 
-### Authentication
+### Аутентификация
 
-| Endpoint | Method | Description |
+| Эндпоинт | Метод | Описание |
 |----------|--------|-------------|
-| `/api/auth/validate` | GET | Validate API key |
-| `/api/auth/generate` | POST | Generate new key |
-| `/api/auth/list` | GET | List all keys |
+| `/api/auth/validate` | GET | Проверка API ключа |
+| `/api/auth/generate` | POST | Генерация нового ключа |
+| `/api/auth/list` | GET | Список всех ключей |
 
-### Files
+### Файлы
 
-| Endpoint | Method | Description |
+| Эндпоинт | Метод | Описание |
 |----------|--------|-------------|
-| `/api/files/tree` | GET | Get file tree |
-| `/api/files/read` | GET | Read file |
-| `/api/files/write` | POST | Write file |
-| `/api/files/edit` | POST | Edit file |
-| `/api/files/search` | GET | Search files |
+| `/api/files/tree` | GET | Дерево файлов |
+| `/api/files/read` | GET | Чтение файла |
+| `/api/files/write` | POST | Запись файла |
+| `/api/files/edit` | POST | Редактирование файла |
+| `/api/files/search` | GET | Поиск файлов |
 
 ### Git
 
-| Endpoint | Method | Description |
+| Эндпоинт | Метод | Описание |
 |----------|--------|-------------|
-| `/api/git/status` | GET | Git status |
-| `/api/git/diff` | GET | Git diff |
-| `/api/git/commit` | POST | Git commit |
-| `/api/git/push` | POST | Git push |
-| `/api/git/pull` | POST | Git pull |
+| `/api/git/status` | GET | Git статус |
+| `/api/git/diff` | GET | Git дифф |
+| `/api/git/commit` | POST | Git коммит |
+| `/api/git/push` | POST | Git пуш |
+| `/api/git/pull` | POST | Git пул |
 
-### Execution
+### Выполнение
 
-| Endpoint | Method | Description |
+| Эндпоинт | Метод | Описание |
 |----------|--------|-------------|
-| `/api/exec/run` | POST | Execute command |
-| `/api/exec/env` | GET | Environment vars |
-| `/api/exec/processes` | GET | List processes |
+| `/api/exec/run` | POST | Выполнить команду |
+| `/api/exec/env` | GET | Переменные окружения |
+| `/api/exec/processes` | GET | Список процессов |
 
 ### WebSocket
 
-| Endpoint | Protocol | Description |
+| Эндпоинт | Протокол | Описание |
 |----------|----------|-------------|
-| `/ws` | WebSocket | Real-time chat |
+| `/ws` | WebSocket | Чат в реальном времени |
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ Архитектура
 
 ```
 ┌──────────────────────────┐          ┌──────────────────────────────┐
-│  CLIENT (any device)     │   WSS    │  SERVER (your PC)            │
+│  КЛИЕНТ (любое устройство)│   WSS    │  СЕРВЕР (твой ПК)            │
 │                          │◄────────►│                              │
 │  myllm connect <url>     │  API Key │  myllm-server                │
-│  → Chat                  │          │  → LLM Model (7B)            │
-│  → Edit files            │          │  → Inference Engine           │
-│  → Git operations        │          │  → File System Access         │
-│  → Run commands          │          │  → Git Integration            │
-│                          │          │  → Smart Memory               │
+│  → Чат                   │          │  → LLM модель (7B)           │
+│  → Редактирование файлов │          │  → Движок инференса          │
+│  → Git операции          │          │  → Доступ к файловой системе  │
+│  → Выполнение команд     │          │  → Интеграция с Git          │
+│                          │          │  → Умная память              │
 └──────────────────────────┘          └──────────────────────────────┘
 ```
 
-### Components
+### Компоненты
 
-| Component | Description |
+| Компонент | Описание |
 |-----------|-------------|
-| `server/` | FastAPI server with REST API and WebSocket |
-| `cli/` | Command-line client for terminal access |
-| `src/model/` | Transformer model implementation |
-| `src/tokenizer/` | BPE tokenizer |
-| `src/training/` | Model training pipeline |
-| `src/inference/` | Inference engine |
-| `src/agent/` | AI agent with tools |
-| `src/utils/` | CLI utilities |
+| `server/` | FastAPI сервер с REST API и WebSocket |
+| `cli/` | CLI клиент для терминала |
+| `src/model/` | Реализация Transformer модели |
+| `src/tokenizer/` | BPE токенизатор |
+| `src/training/` | Пайплайн тренировки модели |
+| `src/inference/` | Движок инференса |
+| `src/agent/` | AI агент с инструментами |
+| `src/utils/` | Утилиты CLI |
 
 ---
 
-## 🔧 Configuration
+## 🔧 Конфигурация
 
-### Server Config
+### Конфиг сервера
 
-Location: `~/.myllm/server.json`
+Расположение: `~/.myllm/server.json`
 
 ```json
 {
   "api_keys": {
-    "sk-abc123...": {"name": "laptop", "active": true}
+    "sk-abc123...": {"name": "ноутбук", "active": true}
   }
 }
 ```
 
-### Client Config
+### Конфиг клиента
 
-Location: `~/.myllm/client.json`
+Расположение: `~/.myllm/client.json`
 
 ```json
 {
@@ -283,41 +283,41 @@ Location: `~/.myllm/client.json`
 
 ---
 
-## 🛠️ Development
+## 🛠️ Разработка
 
-### Project Structure
+### Структура проекта
 
 ```
 myllm/
-├── server/                 # Server implementation
-│   ├── app.py             # FastAPI application
-│   ├── auth.py            # API key management
-│   └── routes/            # API endpoints
-│       ├── files.py       # File operations
-│       ├── git.py         # Git integration
-│       ├── exec.py        # Command execution
-│       └── ws.py          # WebSocket chat
-├── cli/                   # CLI client
-│   ├── client.py          # HTTP/WebSocket client
-│   └── main.py            # CLI commands
-├── src/                   # LLM core
-│   ├── model/             # Transformer model
-│   ├── tokenizer/         # BPE tokenizer
-│   ├── training/          # Training pipeline
-│   ├── inference/         # Inference engine
-│   └── agent/             # AI agent
-├── install.sh             # Installer script
-├── requirements.txt       # Python dependencies
-└── setup.py               # Package setup
+├── server/                 # Реализация сервера
+│   ├── app.py             # FastAPI приложение
+│   ├── auth.py            # Управление API ключами
+│   └── routes/            # API эндпоинты
+│       ├── files.py       # Операции с файлами
+│       ├── git.py         # Интеграция с Git
+│       ├── exec.py        # Выполнение команд
+│       └── ws.py          # WebSocket чат
+├── cli/                   # CLI клиент
+│   ├── client.py          # HTTP/WebSocket клиент
+│   └── main.py            # CLI команды
+├── src/                   # Ядро LLM
+│   ├── model/             # Transformer модель
+│   ├── tokenizer/         # BPE токенизатор
+│   ├── training/          # Пайплайн тренировки
+│   ├── inference/         # Движок инференса
+│   └── agent/             # AI агент
+├── install.sh             # Скрипт установки
+├── requirements.txt       # Зависимости Python
+└── setup.py               # Настройка пакета
 ```
 
-### Run Tests
+### Запуск тестов
 
 ```bash
 python3 run_tests.py
 ```
 
-### Train Model
+### Тренировка модели
 
 ```bash
 python3 main.py --train data/training.txt --epochs 1
@@ -325,29 +325,29 @@ python3 main.py --train data/training.txt --epochs 1
 
 ---
 
-## 📜 License
+## 📜 Лицензия
 
-MIT License - see [LICENSE](LICENSE) for details.
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing`)
-5. Open a Pull Request
+MIT License — см. [LICENSE](LICENSE) для подробностей.
 
 ---
 
-## 📧 Contact
+## 🤝 Участие в разработке
+
+1. Форкни репозиторий
+2. Создай ветку для фичи (`git checkout -b feature/amazing`)
+3. Закоммитьи изменения (`git commit -m 'Добавил amazing фичу'`)
+4. Запушь в ветку (`git push origin feature/amazing`)
+5. Открой Pull Request
+
+---
+
+## 📧 Контакты
 
 - GitHub: [@dima099990](https://github.com/dima099990)
-- Repository: [myllm](https://github.com/dima099990/myllm)
+- Репозиторий: [myllm](https://github.com/dima099990/myllm)
 
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/dima099990">dima099990</a>
+  Сделано с ❤️ by <a href="https://github.com/dima099990">dima099990</a>
 </p>

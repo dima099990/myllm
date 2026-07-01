@@ -2,6 +2,7 @@ import json
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from typing import Optional
 
+# Роутер для WebSocket чата
 router = APIRouter()
 
 _auth = None
@@ -19,22 +20,28 @@ def set_agent(agent):
 
 
 class ConnectionManager:
+    """Менеджер активных WebSocket подключений."""
+    
     def __init__(self):
         self.active_connections: dict[str, WebSocket] = {}
 
     async def connect(self, websocket: WebSocket, client_id: str):
+        """Подключает нового клиента."""
         await websocket.accept()
         self.active_connections[client_id] = websocket
 
     def disconnect(self, client_id: str):
+        """Отключает клиента."""
         if client_id in self.active_connections:
             del self.active_connections[client_id]
 
     async def send_message(self, message: str, client_id: str):
+        """Отправляет сообщение конкретному клиенту."""
         if client_id in self.active_connections:
             await self.active_connections[client_id].send_text(message)
 
     async def broadcast(self, message: str):
+        """Отправляет сообщение всем подключённым клиентам."""
         for connection in self.active_connections.values():
             await connection.send_text(message)
 
@@ -44,6 +51,10 @@ manager = ConnectionManager()
 
 @router.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket, token: str = None):
+    """WebSocket эндпоинт для чата в реальном времени.
+    
+    Подключение: ws://host/ws?token=<api_key>
+    """
     if _auth and not _auth.validate_key(token):
         await websocket.close(code=4001, reason="Invalid API key")
         return

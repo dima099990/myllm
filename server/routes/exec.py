@@ -3,10 +3,13 @@ import os
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+# Роутер для выполнения команд
 router = APIRouter(prefix="/api/exec", tags=["exec"])
 
-_auth = None
+# Опасные команды, которые блокируются
 DANGEROUS_COMMANDS = ["rm -rf", "dd ", "mkfs", "shutdown", "reboot", "halt", "init 0"]
+
+_auth = None
 
 
 def set_auth(auth):
@@ -21,6 +24,7 @@ def verify_token(token: str = None):
 
 
 class ExecRequest(BaseModel):
+    """Модель запроса для выполнения команды."""
     command: str
     token: str
     cwd: str = "."
@@ -28,6 +32,7 @@ class ExecRequest(BaseModel):
 
 
 class BatchExecRequest(BaseModel):
+    """Модель запроса для пакетного выполнения команд."""
     commands: list
     token: str
     cwd: str = "."
@@ -36,6 +41,11 @@ class BatchExecRequest(BaseModel):
 
 @router.post("/run")
 def exec_command(req: ExecRequest):
+    """Выполняет shell команду.
+    
+    Args:
+        req: Запрос с командой и параметрами
+    """
     verify_token(req.token)
 
     cmd_lower = req.command.lower()
@@ -73,6 +83,11 @@ def exec_command(req: ExecRequest):
 
 @router.post("/batch")
 def exec_batch(req: BatchExecRequest):
+    """Выполняет несколько команд последовательно.
+    
+    Args:
+        req: Запрос со списком команд
+    """
     verify_token(req.token)
 
     results = []
@@ -111,6 +126,7 @@ def exec_batch(req: BatchExecRequest):
 
 @router.get("/env")
 def get_env(token: str = None):
+    """Получает переменные окружения (безопасные)."""
     verify_token(token)
     safe_env = {k: v for k, v in os.environ.items()
                 if not any(s in k.lower() for s in ["password", "secret", "key", "token"])}
@@ -119,12 +135,14 @@ def get_env(token: str = None):
 
 @router.get("/pwd")
 def get_pwd(token: str = None):
+    """Получает текущую рабочую директорию."""
     verify_token(token)
     return {"path": os.getcwd()}
 
 
 @router.get("/processes")
 def list_processes(token: str = None):
+    """Получает список запущенных процессов."""
     verify_token(token)
     try:
         result = subprocess.run(

@@ -4,6 +4,7 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 
+# Роутер для работы с файлами
 router = APIRouter(prefix="/api/files", tags=["files"])
 
 ALLOWED_ROOTS: list = []
@@ -22,12 +23,14 @@ def verify_token(token: str = None):
 
 
 class WriteRequest(BaseModel):
+    """Модель запроса для записи файла."""
     path: str
     content: str
     token: str
 
 
 class EditRequest(BaseModel):
+    """Модель запроса для редактирования файла."""
     path: str
     old_text: str
     new_text: str
@@ -36,6 +39,13 @@ class EditRequest(BaseModel):
 
 @router.get("/tree")
 def get_tree(path: str = ".", token: str = None, depth: int = 3):
+    """Получает дерево файлов.
+    
+    Args:
+        path: Путь к директории
+        token: API ключ
+        depth: Максимальная глубина вложенности
+    """
     verify_token(token)
 
     path = os.path.abspath(path)
@@ -74,6 +84,12 @@ def get_tree(path: str = ".", token: str = None, depth: int = 3):
 
 @router.get("/read")
 def read_file(path: str, token: str = None):
+    """Читает содержимое файла.
+    
+    Args:
+        path: Путь к файлу
+        token: API ключ
+    """
     verify_token(token)
 
     path = os.path.abspath(path)
@@ -92,6 +108,11 @@ def read_file(path: str, token: str = None):
 
 @router.post("/write")
 def write_file(req: WriteRequest):
+    """Записывает содержимое в файл.
+    
+    Args:
+        req: Запрос с путём и содержимым
+    """
     verify_token(req.token)
 
     path = os.path.abspath(req.path)
@@ -107,6 +128,11 @@ def write_file(req: WriteRequest):
 
 @router.post("/edit")
 def edit_file(req: EditRequest):
+    """Редактирует файл (поиск и замена).
+    
+    Args:
+        req: Запрос с путём, старым и новым текстом
+    """
     verify_token(req.token)
 
     path = os.path.abspath(req.path)
@@ -133,6 +159,12 @@ def edit_file(req: EditRequest):
 
 @router.delete("/delete")
 def delete_file(path: str, token: str = None):
+    """Удаляет файл.
+    
+    Args:
+        path: Путь к файлу
+        token: API ключ
+    """
     verify_token(token)
 
     path = os.path.abspath(path)
@@ -151,6 +183,13 @@ def delete_file(path: str, token: str = None):
 
 @router.get("/search")
 def search_files(path: str, pattern: str, token: str = None):
+    """Ищет файлы по имени.
+    
+    Args:
+        path: Директория для поиска
+        pattern: Паттерн для поиска
+        token: API ключ
+    """
     verify_token(token)
 
     path = os.path.abspath(path)
