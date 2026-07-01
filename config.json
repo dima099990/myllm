@@ -1,0 +1,43 @@
+{
+  "model": {
+    "vocab_size": 32000,
+    "dim": 2048,
+    "n_layers": 16,
+    "n_heads": 16,
+    "hidden_dim": 5632,
+    "max_seq_len": 1000000,
+    "dropout": 0.1
+  },
+  "training": {
+    "batch_size": 4,
+    "learning_rate": 3e-4,
+    "epochs": 1,
+    "gradient_accumulation_steps": 4,
+    "max_grad_norm": 1.0,
+    "warmup_steps": 1000,
+    "save_every": 1000,
+    "log_every": 100,
+    "val_every": 500
+  },
+  "tokenizer": {
+    "vocab_size": 32000,
+    "min_frequency": 2
+  },
+  "inference": {
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "max_new_tokens": 2048
+  },
+  "agent": {
+    "memory_dir": ".myllm/memory",
+    "max_context_tokens": 1000000,
+    "allowed_directories": [],
+    "require_permission_for": ["delete", "push", "force"]
+  },
+  "paths": {
+    "checkpoints": "checkpoints",
+    "logs": "logs",
+    "data": "data"
+  }
+}
